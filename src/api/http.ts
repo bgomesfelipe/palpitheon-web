@@ -83,4 +83,5 @@ export const http = {
   get: <T>(url: string, options?: RequestOptions) => request<T>('GET', url, undefined, options),
   post: <T = void>(url: string, body?: unknown, options?: RequestOptions) => request<T>('POST', url, body, options),
   put: <T = void>(url: string, body?: unknown, options?: RequestOptions) => request<T>('PUT', url, body, options),
+  delete: <T = void>(url: string, options?: RequestOptions) => request<T>('DELETE', url, undefined, options),
 }

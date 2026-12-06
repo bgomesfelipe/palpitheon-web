@@ -4,7 +4,9 @@ import type { PickCard } from '@/api/types'
 import NomineeImage from './NomineeImage.vue'
 import ResultTag from './ResultTag.vue'
 
-defineProps<{ card: PickCard; showResult: boolean }>()
+withDefaults(defineProps<{ card: PickCard; showResult: boolean; emptyLabel?: string }>(), {
+  emptyLabel: 'Nenhum indicado selecionado',
+})
 defineEmits<{ open: [] }>()
 </script>
 
@@ -18,7 +20,7 @@ defineEmits<{ open: [] }>()
     </span>
     <span class="category-card__title">{{ card.categoryName }}</span>
     <span class="category-card__pick">
-      {{ card.pick?.name ?? 'Nenhum indicado selecionado' }}
+      {{ card.pick?.name ?? emptyLabel }}
     </span>
     <ResultTag v-if="showResult && card.isHit !== null" :hit="card.isHit" class="category-card__tag" />
   </button>

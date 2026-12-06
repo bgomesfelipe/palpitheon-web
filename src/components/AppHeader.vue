@@ -20,6 +20,7 @@ const items = computed<NavItem[]>(() => [
   { key: 'my-picks', label: 'Meus Palpites', to: { name: 'my-picks' } },
   { key: 'ranking', label: 'Ranking', to: { name: 'ranking' } },
   { key: 'account', label: 'Conta', to: { name: 'account' } },
+  ...(auth.isAdmin ? [{ key: 'admin', label: 'Admin', to: { name: 'admin' } }] : []),
   { key: 'logout', label: 'Sair', action: logout },
 ])
 
@@ -33,6 +34,8 @@ const activeKey = computed(() => {
       return 'ranking'
     case 'account':
       return 'account'
+    case 'admin':
+      return 'admin'
     default:
       return null
   }

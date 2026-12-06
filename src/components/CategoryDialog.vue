@@ -17,6 +17,8 @@ const props = defineProps<{
   editable: boolean
   savingNomineeId?: number | null
   error?: string | null
+  /** Título da lista no modo de escolha (padrão: "Escolha seu indicado:"). */
+  chooseLabel?: string
 }>()
 const emit = defineEmits<{ close: []; choose: [nominee: CategoryNominee] }>()
 
@@ -38,7 +40,7 @@ const nominees = computed(() => {
 })
 
 const isSaving = computed(() => props.savingNomineeId != null)
-const listLabel = computed(() => (props.editable ? 'Escolha seu indicado:' : 'Indicados:'))
+const listLabel = computed(() => (props.editable ? (props.chooseLabel ?? 'Escolha seu indicado:') : 'Indicados:'))
 
 /** Clique no fundo escuro (fora do painel) fecha o modal. */
 function onDialogClick(event: MouseEvent) {

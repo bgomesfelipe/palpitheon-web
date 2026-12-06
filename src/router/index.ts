@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 import { useVotingStore } from '@/stores/voting'
+import AdminView from '@/views/AdminView.vue'
 import AccountView from '@/views/AccountView.vue'
 import LoginView from '@/views/LoginView.vue'
 import MyPicksView from '@/views/MyPicksView.vue'
@@ -18,6 +19,8 @@ declare module 'vue-router' {
     guestOnly?: boolean
     /** Ranking e palpites dos outros: só com a votação fechada (RN04). */
     requiresVotingClosed?: boolean
+    /** Só para admin; os outros vão para a página não encontrada. */
+    requiresAdmin?: boolean
   }
 }
 
@@ -43,6 +46,7 @@ const router = createRouter({
       meta: { title: 'Palpites', requiresVotingClosed: true },
     },
     { path: '/conta', name: 'account', component: AccountView, meta: { title: 'Conta' } },
+    { path: '/admin', name: 'admin', component: AdminView, meta: { title: 'Admin', requiresAdmin: true } },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { title: 'Página não encontrada' } },
   ],
   scrollBehavior(_to, _from, savedPosition) {
@@ -62,6 +66,10 @@ router.beforeEach(async (to) => {
   }
 
   if (to.name === 'user-picks' && to.params.userId === auth.user.id) return { name: 'my-picks' }
+
+  if (to.meta.requiresAdmin && !auth.isAdmin) {
+    return { name: 'not-found', params: { pathMatch: to.path.slice(1).split('/') }, replace: true }
+  }
 
   if (to.meta.requiresVotingClosed) {
     const voting = useVotingStore()
