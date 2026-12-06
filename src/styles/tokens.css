@@ -1,0 +1,51 @@
+:root {
+  /* Superfícies: preto neutro */
+  --c-bg: #050505; /* com o granulado por cima, a página fica perto do preto */
+  --c-panel: #121212; /* menu do hambúrguer, modal e janela no desktop */  --c-slot: #0c0c0c; /* fundo das imagens */
+
+  /* Linhas e detalhes em marrom */
+  --c-line: #3a2c1f;
+  --c-line-2: #5a4430;
+  --c-detail: #8a6440; /* ornamentos, ícones, foco, moldura do vencedor */
+
+  /* Texto: todo na mesma cor. Exceções: o seu nome no ranking (dourado), o "(você)" ao lado dele
+     (cinza) e o que está desabilitado (cinza escuro). */
+  --c-text: #ebe8e3;
+  --c-text-2: #a7a39c;
+  --c-text-muted: #68645e;
+  --c-gold: #d9a83e;
+
+  /* Realce de hover/selecionado: #502105, numa cor só */
+  --c-select: #502105;
+
+  /* Botão de confirmar, como o ACCEPT da criação de personagem: placa cor de ferrugem com borda clara */
+  --c-accept: #75350d;
+  --c-accept-hover: #8c4312;
+  --c-accept-edge: #a87442;
+  --c-accept-off: #3e2a1a; /* desabilitado / enviando, como o botão não selecionado do jogo */
+
+  /* Resultado (base ui/CORES.txt) */
+  --c-hit: #005aff;
+  --c-miss: #be0000;
+  --c-danger-text: #e0645a; /* erros em texto corrido, legível no fundo escuro */
+
+  --font-serif: 'EB Garamond Variable', 'EB Garamond', Garamond, Georgia, serif;
+  --font-display: 'Cinzel Variable', Cinzel, 'Trajan Pro', Georgia, serif;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --content-max: 1180px;
+
+  /* Granulado cinza e manchas escuras dos painéis do jogo */
+  --tex-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.6 0 0 0 0 0.6 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-grunge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 0.7'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Divisória: linha reta que some nas pontas. Uso: background: var(--rule) */
+  --rule: linear-gradient(90deg, transparent, var(--c-line-2) 18%, var(--c-line-2) 82%, transparent) center / 100% 1px no-repeat;
+
+  /* Divisória com floreio no meio, só entre os cards de categoria (como no inventário). */
+  --orn-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12' fill='none' stroke='%236e5236' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 6h13M51 6h13'/%3E%3Cpath d='M13 6c2.5-3.6 7.5-3.8 8.8-.6.9 2.3-1.4 3.7-3 2.4'/%3E%3Cpath d='M51 6c-2.5-3.6-7.5-3.8-8.8-.6-.9 2.3 1.4 3.7 3 2.4'/%3E%3Cpath d='M24.5 6h4M35.5 6h4'/%3E%3Cpath d='M32 2.6 35.4 6 32 9.4 28.6 6z' fill='%238a6440' stroke='none'/%3E%3C/svg%3E");
+  --rule-ornate:
+    var(--orn-rule) center / 64px 12px no-repeat,
+    linear-gradient(90deg, transparent, var(--c-line-2) 18%) left center / calc(50% - 31px) 1px no-repeat,
+    linear-gradient(90deg, var(--c-line-2) 82%, transparent) right center / calc(50% - 31px) 1px no-repeat;
+}

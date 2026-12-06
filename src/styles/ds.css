@@ -1,0 +1,119 @@
+/*
+ * Peças reutilizáveis do visual Dark Souls.
+ */
+
+/* Realce #502105: retângulo de laterais retas numa cor só, como em menu_itens.jpg e pop_up.jpg.
+   Fica aceso direto (.is-active) só no hambúrguer aberto, na página atual da navegação e no palpite
+   selecionado do modal. No resto, aparece no hover (e no foco por teclado, para quem navega assim). */
+.ds-highlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-select);
+  opacity: 0;
+  transition: opacity 0.14s var(--ease);
+  pointer-events: none;
+}
+
+.ds-highlight.is-active::before,
+.ds-highlight:focus-visible::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .ds-highlight:not(:disabled):hover::before {
+    opacity: 1;
+  }
+}
+
+.ds-highlight:focus-visible {
+  outline: none;
+}
+
+.ds-highlight.is-active:focus-visible {
+  outline: 1px solid var(--c-detail);
+  outline-offset: 2px;
+}
+
+/* Divisória reta que some nas pontas */
+.ds-rule {
+  height: 12px;
+  background: var(--rule);
+}
+
+/* Botão ou link de ação: linha simples em volta; no hover, o realce preenche por dentro. */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 46px;
+  padding: 8px 28px;
+  border: 1px solid var(--c-line-2);
+  color: var(--c-text);
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.ds-button--block {
+  display: flex;
+  width: 100%;
+}
+
+.ds-button:disabled {
+  border-color: var(--c-text-muted);
+  color: var(--c-text-muted);
+}
+
+/* Confirmação de formulário (Entrar, Criar conta, Salvar nova senha), como o ACCEPT da criação de
+   personagem: placa cor de ferrugem, com granulado e manchas, borda clara e um contorno escuro por fora.
+   No hover, a placa só clareia. Desabilitada (enviando), fica escura como o botão não selecionado do jogo. */
+.ds-button--confirm {
+  min-height: 50px;
+  padding: 8px 20px;
+  border-color: var(--c-accept-edge);
+  border-radius: 2px;
+  background:
+    var(--tex-noise),
+    var(--tex-grunge),
+    var(--c-accept);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.8);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: background-color 0.15s var(--ease);
+}
+
+.ds-button--confirm:focus-visible {
+  background-color: var(--c-accept-hover);
+}
+
+@media (hover: hover) {
+  .ds-button--confirm:not(:disabled):hover {
+    background-color: var(--c-accept-hover);
+  }
+}
+
+.ds-button--confirm:disabled {
+  border-color: var(--c-line-2);
+  background-color: var(--c-accept-off);
+}
+
+/* Rótulos de seção ("Indicados:", "Vencedor:") */
+.ds-label {
+  color: var(--c-text);
+  font-size: 1.25rem;
+}
+
+/* Texto de erro em formulários e modais */
+.ds-error {
+  color: var(--c-danger-text);
+}
