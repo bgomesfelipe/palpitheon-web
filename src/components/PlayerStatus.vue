@@ -86,8 +86,7 @@ defineProps<{
 
   .player-status__name {
     margin-bottom: 6px;
-    border: 1px solid var(--c-line);
-    padding: 6px 10px;
+    padding: 2px 10px 10px;
   }
 
   .player-status__stats {

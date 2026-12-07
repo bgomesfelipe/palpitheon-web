@@ -143,7 +143,7 @@ async function choose(nominee: CategoryNominee) {
             <dd>{{ decided }}/{{ cards.length }}</dd>
           </div>
         </dl>
-        <DsButton block :loading="togglingVoting" :disabled="voting.open === null" @click="toggleVoting">
+        <DsButton variant="confirm" block :loading="togglingVoting" :disabled="voting.open === null" @click="toggleVoting">
           {{ voting.open ? 'Encerrar votação' : 'Abrir votação' }}
         </DsButton>
       </DsPanel>

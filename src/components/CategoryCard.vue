@@ -122,4 +122,12 @@ defineEmits<{ open: [] }>()
     font-size: 1.05rem;
   }
 }
+
+/* Desktop: mesmo fundo e sombra do painel de status (PlayerStatus). */
+@media (min-width: 1024px) {
+  .category-card {
+    background: var(--tex-noise), var(--c-bg);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  }
+}
 </style>
