@@ -18,8 +18,8 @@ defineEmits<{ open: [] }>()
         <NomineeImage :src="card.pick?.imageUrl" />
       </span>
     </span>
-    <span class="category-card__title">{{ card.categoryName }}</span>
-    <span class="category-card__pick">
+    <span class="category-card__title" :title="card.categoryName">{{ card.categoryName }}</span>
+    <span class="category-card__pick" :title="card.pick?.name">
       {{ card.pick?.name ?? emptyLabel }}
     </span>
     <ResultTag v-if="showResult && card.isHit !== null" :hit="card.isHit" class="category-card__tag" />
@@ -72,6 +72,9 @@ defineEmits<{ open: [] }>()
   align-self: baseline;
   font-size: 1.32rem;
   line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .category-card__pick {
@@ -80,7 +83,9 @@ defineEmits<{ open: [] }>()
   margin-top: 3px;
   font-size: 1.04rem;
   line-height: 1.3;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Seletor composto para vencer o tamanho padrão do ResultTag sem depender da ordem do CSS. */
