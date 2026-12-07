@@ -14,7 +14,7 @@ import { useUiStore } from '@/stores/ui'
 import { useVotingStore } from '@/stores/voting'
 import { quoted } from '@/utils/names'
 
-const props = defineProps<{ userId: string }>()
+const props = defineProps<{ userName: string }>()
 
 const router = useRouter()
 const catalog = useCatalogStore()
@@ -27,7 +27,7 @@ const notFound = ref(false)
 const openCategoryId = ref<number | null>(null)
 
 async function fetchPage() {
-  page.value = await picksApi.ofUser(props.userId)
+  page.value = await picksApi.ofUser(props.userName)
 }
 
 function handleError(error: unknown) {
@@ -57,7 +57,7 @@ onMounted(load)
 
 // Do ranking para outro jogador sem sair da rota: recarrega.
 watch(
-  () => props.userId,
+  () => props.userName,
   () => {
     page.value = null
     openCategoryId.value = null

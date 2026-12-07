@@ -61,8 +61,8 @@ watch(
 // RF11: o ranking muda quando um vencedor é marcado, trocado ou removido.
 usePolling(fetchRanking, POLL_INTERVAL_MS, () => ranking.value !== null && !locked.value)
 
-function picksRoute(userId: string): RouteLocationRaw {
-  return userId === auth.user?.id ? { name: 'my-picks' } : { name: 'user-picks', params: { userId } }
+function picksRoute(userName: string): RouteLocationRaw {
+  return userName === auth.user?.userName ? { name: 'my-picks' } : { name: 'user-picks', params: { userName } }
 }
 </script>
 
@@ -97,7 +97,7 @@ function picksRoute(userId: string): RouteLocationRaw {
             >
               <td class="col-pos">{{ entry.position }}</td>
               <td class="col-user">
-                <RouterLink :to="picksRoute(entry.userId)" class="user-link" >
+                <RouterLink :to="picksRoute(entry.userName)" class="user-link" >
                   <span class="user-link__name">{{ entry.userName }}</span>
                   <svg
                     class="user-link__icon"

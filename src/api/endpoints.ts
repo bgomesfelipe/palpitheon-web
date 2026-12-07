@@ -22,7 +22,7 @@ export const categoriesApi = {
 export const picksApi = {
   mine: () => http.get<PicksPage>('/api/picks/me'),
   /** 403 com a votação aberta (RN04); 404 se o usuário não existe ou foi removido. */
-  ofUser: (userId: string) => http.get<PicksPage>(`/api/picks/${encodeURIComponent(userId)}`),
+  ofUser: (userName: string) => http.get<PicksPage>(`/api/picks/${encodeURIComponent(userName)}`),
   /** Registra ou troca o palpite. 409 com a votação fechada (RN01). */
   set: (categoryId: number, nomineeId: number) => http.put(`/api/picks/${categoryId}`, { nomineeId }),
 }

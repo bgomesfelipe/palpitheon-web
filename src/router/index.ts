@@ -39,7 +39,7 @@ const router = createRouter({
       meta: { title: 'Ranking' },
     },
     {
-      path: '/palpites/:userId',
+      path: '/palpites/:userName',
       name: 'user-picks',
       component: UserPicksView,
       props: true,
@@ -65,7 +65,7 @@ router.beforeEach(async (to) => {
     return to.name === 'my-picks' ? { name: 'login' } : { name: 'login', query: { redirect: to.fullPath } }
   }
 
-  if (to.name === 'user-picks' && to.params.userId === auth.user.id) return { name: 'my-picks' }
+  if (to.name === 'user-picks' && to.params.userName === auth.user.userName) return { name: 'my-picks' }
 
   if (to.meta.requiresAdmin && !auth.isAdmin) {
     return { name: 'not-found', params: { pathMatch: to.path.slice(1).split('/') }, replace: true }
