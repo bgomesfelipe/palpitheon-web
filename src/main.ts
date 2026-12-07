@@ -30,4 +30,7 @@ setUnauthorizedHandler(() => {
   void router.replace({ name: 'login', query: { redirect: current.fullPath } })
 })
 
+// No iOS/Safari o :active só dispara se a página tiver algum listener de toque.
+document.addEventListener('touchstart', () => {}, { passive: true })
+
 app.mount('#app')

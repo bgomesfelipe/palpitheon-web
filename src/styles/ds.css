@@ -4,7 +4,7 @@
 
 /* Realce #502105: retângulo de laterais retas numa cor só, como em menu_itens.jpg e pop_up.jpg.
    Fica aceso direto (.is-active) só no hambúrguer aberto, na página atual da navegação e no palpite
-   selecionado do modal. No resto, aparece no hover (e no foco por teclado, para quem navega assim). */
+   selecionado do modal. No resto, aparece no hover, no toque (:active, no celular) e no foco por teclado. */
 .ds-highlight {
   position: relative;
   isolation: isolate;
@@ -22,7 +22,8 @@
 }
 
 .ds-highlight.is-active::before,
-.ds-highlight:focus-visible::before {
+.ds-highlight:focus-visible::before,
+.ds-highlight:not(:disabled):active::before {
   opacity: 1;
 }
 
@@ -92,7 +93,8 @@
   transition: background-color 0.15s var(--ease);
 }
 
-.ds-button--confirm:focus-visible {
+.ds-button--confirm:focus-visible,
+.ds-button--confirm:not(:disabled):active {
   background-color: var(--c-accept-hover);
 }
 
